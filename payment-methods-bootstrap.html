@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Способи оплати</title>
+  <meta name="description" content="Професійна адаптивна сторінка зі способами оплати на Bootstrap 5.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg-light:#f6f8fc;
+      --text-main:#101828;
+      --text-muted:#667085;
+      --primary-dark:#0d1630;
+      --primary-mid:#13264c;
+      --card-radius:22px;
+      --shadow-soft:0 12px 35px rgba(16,24,40,.08), 0 2px 8px rgba(16,24,40,.05);
+    }
+
+    html { scroll-behavior: smooth; }
+    body{
+      font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text-main);
+      background:var(--bg-light);
+      line-height:1.65;
+    }
+
+    .section-hero{
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(63,114,255,.22), transparent 22%),
+        radial-gradient(circle at 15% 15%, rgba(83,130,255,.14), transparent 26%),
+        linear-gradient(90deg, #0e1730 0%, #182848 48%, #07142e 100%);
+      color:#fff;
+      padding: 3rem 0 5.75rem;
+    }
+
+    .section-hero::before,
+    .section-hero::after{
+      content:"";
+      position:absolute;
+      inset:auto;
+      border-radius:50%;
+      filter: blur(70px);
+      opacity:.35;
+      pointer-events:none;
+    }
+    .section-hero::before{
+      width:260px;height:260px;left:-60px;top:-60px;
+      background:rgba(46,123,255,.25);
+    }
+    .section-hero::after{
+      width:280px;height:280px;right:-80px;top:-90px;
+      background:rgba(84,61,255,.18);
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:.5rem;
+      padding:.5rem 1rem;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background:rgba(61,106,255,.10);
+      color:#9fc0ff;
+      font-size:.8125rem;
+      font-weight:600;
+      letter-spacing:.01em;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+
+    .hero-title{
+      font-size: clamp(2.3rem, 6vw, 4.2rem);
+      line-height:1.05;
+      letter-spacing:-.03em;
+      font-weight:800;
+      margin:1.25rem 0 1rem;
+    }
+
+    .hero-subtitle{
+      max-width: 760px;
+      margin:0 auto;
+      color:rgba(255,255,255,.78);
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      line-height:1.6;
+    }
+
+    .cards-wrap{
+      margin-top:-3.2rem;
+      position:relative;
+      z-index:2;
+    }
+
+    .payment-card{
+      --accent:#3b82f6;
+      --accent-soft:rgba(59,130,246,.12);
+      position:relative;
+      background:#fff;
+      border:1px solid rgba(16,24,40,.06);
+      border-radius:var(--card-radius);
+      box-shadow: var(--shadow-soft);
+      padding:1.5rem;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      overflow:hidden;
+    }
+
+    .payment-card::before{
+      content:"";
+      position:absolute;
+      top:0;left:0;right:0;
+      height:4px;
+      background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 65%, white));
+    }
+
+    .payment-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(16,24,40,.10), 0 4px 10px rgba(16,24,40,.06);
+      border-color: color-mix(in srgb, var(--accent) 16%, #d0d5dd);
+    }
+
+    .payment-icon{
+      width:56px;
+      height:56px;
+      flex:0 0 56px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      color:#fff;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 75%, white), var(--accent));
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 22%, transparent);
+      font-size:1.4rem;
+    }
+
+    .payment-title{
+      font-size: clamp(1.35rem, 2vw, 1.95rem);
+      line-height:1.2;
+      font-weight:800;
+      margin:0;
+      letter-spacing:-.02em;
+      color:#101828;
+    }
+
+    .payment-subtitle{
+      display:inline-block;
+      margin-top:.2rem;
+      font-size:.95rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+
+    .payment-text{
+      color:var(--text-muted);
+      font-size:1rem;
+      margin:0;
+    }
+
+    .payment-divider{
+      margin:1.25rem 0 1rem;
+      border-color:rgba(16,24,40,.08);
+      opacity:1;
+    }
+
+    .feature-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:grid;
+      gap:.85rem;
+    }
+
+    .feature-item{
+      display:flex;
+      align-items:flex-start;
+      gap:.75rem;
+      color:#475467;
+      font-size:.98rem;
+    }
+
+    .feature-check{
+      width:18px;
+      height:18px;
+      margin-top:.2rem;
+      flex:0 0 18px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      font-size:.7rem;
+      color:#fff;
+      background:var(--accent);
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    .section-cta{
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(72,116,255,.16), transparent 23%),
+        linear-gradient(90deg, #07142e 0%, #0d1d42 45%, #07142e 100%);
+      color:#fff;
+      padding: 4.5rem 0;
+      margin-top:4rem;
+    }
+
+    .section-cta::before{
+      content:"";
+      position:absolute;
+      width:340px;height:340px;
+      left:50%;
+      transform:translateX(-50%);
+      top:-220px;
+      border-radius:50%;
+      background:rgba(83,112,255,.18);
+      filter:blur(42px);
+    }
+
+    .cta-title{
+      font-size: clamp(2rem, 4.3vw, 3.4rem);
+      font-weight:800;
+      letter-spacing:-.03em;
+      line-height:1.08;
+      margin-bottom:1rem;
+    }
+
+    .cta-text{
+      max-width:720px;
+      margin:0 auto 1.75rem;
+      color:rgba(255,255,255,.75);
+      font-size:1.08rem;
+    }
+
+    .btn-glow{
+      --bs-btn-padding-x:1.6rem;
+      --bs-btn-padding-y:.95rem;
+      --bs-btn-font-weight:700;
+      --bs-btn-border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(53,96,255,.28);
+    }
+
+    .content-section{
+      padding: 0 0 1rem;
+    }
+
+    @media (min-width: 992px){
+      .payment-card{
+        padding:1.7rem 1.8rem;
+      }
+      .feature-list.two-col{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767.98px){
+      .section-hero{
+        padding: 2.25rem 0 4.5rem;
+      }
+      .cards-wrap{
+        margin-top:-2.2rem;
+      }
+      .payment-card{
+        border-radius:18px;
+        padding:1.2rem;
+      }
+      .payment-icon{
+        width:50px;
+        height:50px;
+        flex-basis:50px;
+        border-radius:12px;
+      }
+      .section-cta{
+        margin-top:3rem;
+        padding:3.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="section-hero text-center">
+    <div class="container">
+      <span class="hero-badge">
+        <i class="bi bi-shield-check"></i>
+        Безпечні методи оплати
+      </span>
+
+      <h1 class="hero-title">Способи оплати</h1>
+
+      <p class="hero-subtitle">
+        Ми пропонуємо гнучкі та надійні варіанти розрахунку, щоб процес придбання систем безпеки
+        був максимально зручним для кожного клієнта
+      </p>
+    </div>
+  </header>
+
+  <main class="content-section">
+    <div class="container cards-wrap">
+      <div class="row g-4">
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#4c8dff;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-wallet2"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Готівковий розрахунок</h2>
+                <div class="payment-subtitle">для фізичних осіб</div>
+                <p class="payment-text mt-3">
+                  Ви можете оплатити замовлення готівкою в касі в одному з пунктів самовивозу.
+                  Разом із товаром ви обов'язково отримуєте товарний чек та гарантійний талон.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#6b6ef9;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-credit-card-2-front"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Онлайн-оплата карткою</h2>
+                <div class="payment-subtitle">Visa / MasterCard</div>
+                <p class="payment-text mt-3">
+                  Швидкий та безпечний спосіб оплати безпосередньо на сайті під час оформлення замовлення.
+                </p>
+
+                <hr class="payment-divider">
+
+                <ul class="feature-list">
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Заощаджуйте час та кошти на комісії при отриманні посилки</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#a855f7;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Безготівковий розрахунок</h2>
+                <div class="payment-subtitle">для фіз. осіб та ФОП</div>
+                <p class="payment-text mt-3">
+                  Оплата здійснюється згідно з виписаним рахунком-фактурою через будь-який банк України
+                  (касу, термінал самообслуговування або мобільний додаток).
+                </p>
+
+                <hr class="payment-divider">
+
+                <ul class="feature-list">
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Для ФОП: ми надаємо повний пакет документів (оригінал рахунку, видаткова накладна)</span>
+                  </li>
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Умова видачі: наявність правильно заповненої довіреності або печатки</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#f3445f;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Безготівковий розрахунок з ПДВ</h2>
+                <div class="payment-subtitle">для юр. осіб</div>
+                <p class="payment-text mt-3">
+                  Професійне рішення для корпоративних клієнтів. Оплата проводиться за рахунком-фактурою
+                  на розрахунковий рахунок компанії.
+                </p>
+
+                <hr class="payment-divider">
+
+                <ul class="feature-list">
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Документообіг: ми забезпечуємо повний пакет бухгалтерських документів (оригінал рахунку,
+                      видаткова накладна, податкова накладна). Працюємо через електронний документообіг
+                      (Вчасно / M.E.Doc)</span>
+                  </li>
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Отримання товару: самовивіз або доставка «Новою Поштою» за наявності оригіналу довіреності</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#ff7a1a;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-box-seam"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Післяплата (накладений платіж)</h2>
+                <div class="payment-subtitle">через «Нову Пошту»</div>
+                <p class="payment-text mt-3">
+                  Оплачуйте замовлення після огляду у відділенні або при отриманні кур'єром транспортної компанії.
+                </p>
+
+                <hr class="payment-divider">
+
+                <ul class="feature-list">
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Оплата: здійснюється за тарифами перевізника</span>
+                  </li>
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Комісія: 20 грн. + 2% від вартості замовлення</span>
+                  </li>
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Документи: до обладнання додаються товарний чек та гарантійна документація</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12">
+          <article class="payment-card" style="--accent:#14b86f;">
+            <div class="d-flex gap-3 gap-md-4 align-items-start">
+              <div class="payment-icon">
+                <i class="bi bi-credit-card"></i>
+              </div>
+              <div class="flex-grow-1">
+                <h2 class="payment-title">Кредит та оплата частинами</h2>
+                <div class="payment-subtitle">від ПриватБанк та monobank</div>
+                <p class="payment-text mt-3">
+                  Купуйте необхідне обладнання вже сьогодні, розподіливши платіж на зручний термін
+                  без жодних переплат.
+                </p>
+
+                <hr class="payment-divider">
+
+                <ul class="feature-list">
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Доступні сервіси: «Оплата частинами» від ПриватБанк та «Покупка частинами» від monobank</span>
+                  </li>
+                  <li class="feature-item">
+                    <span class="feature-check"><i class="bi bi-check-lg"></i></span>
+                    <span>Вимоги: наявність кредитної картки відповідного банку та встановлений кредитний ліміт,
+                      що перевищує суму покупки</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+
+    <section class="section-cta text-center">
+      <div class="container position-relative">
+        <h2 class="cta-title">Готові обрати зручний спосіб оплати?</h2>
+        <p class="cta-text">
+          Наша команда завжди готова допомогти вам з вибором оптимального варіанту розрахунку
+        </p>
+        <a href="#contact" class="btn btn-primary btn-lg btn-glow">
+          Зв'язатися з менеджером
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
